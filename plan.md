@@ -3,7 +3,7 @@
 Teslim: 11 Aralık
 
 ## Dosya/Paket Yapısı
-- src/model/      -> Dugum, Yol, Mahalle, ToplanmaAlani, Depo, Graf, OlasiDeprem, DepremSonucu
+- src/model/      -> Dugum(yaptım), Yol(yaptım), Mahalle, ToplanmaAlani, Depo, Graf, OlasiDeprem, DepremSonucu
 - src/yapilar/    -> HashTablosu, BagliListe, DinamikDizi, MinHeap, Kuyruk, Yigin, BirlesmeBulma
 - src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi
 - src/dosya/      -> DosyaOkuyucu, DosyaYazici
@@ -20,3 +20,40 @@ Teslim: 11 Aralık
 javac -d bin $(find src -name "*.java")
 java -cp bin Main
 
+
+Faz 1 — Temel: veri + graf
+Model sınıfları: Dugum, Yol, Mahalle, ToplanmaAlani, Depo
+HashTablosu + BagliListe/DinamikDizi (id ile sakla + komşuluk)
+Graf (düğüm/kenar ekle, komşu getir)
+DosyaOkuyucu (CSV oku → model + graf kur)
+
+🏁 Kontrol: Senaryoyu okuyup grafı kurabiliyor musun? 
+
+Faz 2 — Deprem + hasar
+MesafeHesabi (Haversine mesafe, etki şiddeti/log2, ızgara üretimi)
+Olası deprem üretimi (Kural 3)
+Hasar tespiti (kapanan yollar, Kural 4)
+
+🏁 Kontrol: Bir deprem için doğru yolları kapatıyor musun?
+
+Faz 3 — Analizler (her biri 1 algoritma + 1 veri yapısı)
+MinHeap → Dijkstra → toplanma alanı ataması
+Kuyruk → BFS → izole mahalle
+Yigin → DFS → kritik yol
+UnionFind + Siralama → MST → dağıtım ağı
+
+🏁 Kontrol: Tek deprem için 6 hesabın hepsi çıkıyor mu?
+
+Faz 4 — Toplama + güçlendirme
+Tüm depremleri işle + risk sayaçları (Kural 11)
+Güçlendirme seçimi (greedy, Kural 12)
+Faz 5 — Çıktı + DOĞRULAMA 
+DosyaYazici → çıktı dosyalarını yaz
+
+🏁 Kontrol: Çıktıların örnek senaryonun beklenen çıktısıyla birebir tutuyor mu? Tutuyorsa motor bitti demektir.
+
+Faz 6 — Arayüz
+Swing GUI (harita, katmanlar, paneller, deprem seç, kaydet, thread)
+Faz 7 — Rapor + son test
+
+IEEE rapor (UML, akış şeması) + son kontrol.
