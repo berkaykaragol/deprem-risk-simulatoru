@@ -4,11 +4,11 @@ Teslim: 11 Aralık
 
 ## Dosya/Paket Yapısı
 - src/model/      -> Dugum(yaptım), Yol(yaptım), Mahalle(yaptım), ToplanmaAlani(kalan kapasite eklenmesi dısında bıttı), Depo(bitti), Graf, OlasiDeprem, DepremSonucu
-- src/yapilar/    -> HashTablosu, BagliListe, DinamikDizi, MinHeap, Kuyruk, Yigin, BirlesmeBulma
+- src/yapilar/    -> HashTablosu, BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap, Kuyruk, Yigin, BirlesmeBulma
 - src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi
 - src/dosya/      -> DosyaOkuyucu, DosyaYazici
 - src/simulasyon/ -> Simulasyon
-- src/arayuz/     -> AnaPencere, HaritaPaneli
+- src/arayuz/     -> AnaPencere, HaritaPanhttps://github.com/berkaykaragol/deprem-risk-simulatorueli
 - src/Main.java
 
 ## Görev Dağılımı
