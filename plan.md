@@ -3,7 +3,7 @@
 Teslim: 11 Aralık
 
 ## Dosya/Paket Yapısı
-- src/model/      -> Dugum(yaptım), Yol(yaptım), Mahalle, ToplanmaAlani, Depo, Graf, OlasiDeprem, DepremSonucu
+- src/model/      -> Dugum(yaptım), Yol(yaptım), Mahalle(yaptım), ToplanmaAlani(kalan kapasite eklenmesi dısında bıttı), Depo(bitti), Graf, OlasiDeprem, DepremSonucu
 - src/yapilar/    -> HashTablosu, BagliListe, DinamikDizi, MinHeap, Kuyruk, Yigin, BirlesmeBulma
 - src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi
 - src/dosya/      -> DosyaOkuyucu, DosyaYazici
