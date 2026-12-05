@@ -49,6 +49,18 @@ public class BagliListe<T> {
     boyut++;
   }
 
+  //bastan eleman silme fonksiyonu
+  public T bastanSil() {
+    if (bas == null) return null; //bas zaten bossa null cevir
+    T silinenVeri = bas.veri; // ilk veriyi once yedekler
+    bas = bas.sonraki; //listeyi kaydir
+    if (bas == null) { //eger tek eleman vardiysa ve onu da silmis olduysak
+      son = null; //son isaretcisini de null yap
+    }
+    boyut--; 
+    return silinenVeri; //yedeklenen veriyi dondur
+  }
+
   // ilk verinin adresini getirir zinciri bastan sona gezmek icin ilk verinin adresini almak ise yarayabilir sonrasinda diye
   public ListeDugumu<T> getBasAdres() {
     return bas;

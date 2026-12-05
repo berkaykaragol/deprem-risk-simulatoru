@@ -7,3 +7,5 @@ src/model/Dugum.java  indeks numarasi degiskeni ekledim grafin icinde kullaniyor
 src/model/Graf.java  graf sinifina dugum eklendiginde direk indeks numarasini atiyo
 
 src/model/Mahalle.java da nüfus diye degisken yapmisin onu nufus yaptim :d
+
+src/BagliListe.java en bastaki elemani silen bi fonksiyon yazdim gerekti

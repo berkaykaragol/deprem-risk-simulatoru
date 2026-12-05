@@ -4,7 +4,7 @@ Teslim: 11 Aralık
 
 ## Dosya/Paket Yapısı
 - src/model/      -> Dugum(yapıldı-berkay), Yol(yapıldı-berkay), Mahalle(yapıldı-berkay), ToplanmaAlani(yapıldı-berkay), Depo(yapıldı-berkay), Graf(yapıldı-berkay), OlasiDeprem, DepremSonucu
-- src/yapilar/    -> HashTablosu(yapıldı-berkay), BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap, Kuyruk, Yigin, BirlesmeBulma
+- src/yapilar/    -> HashTablosu(yapıldı-berkay), BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap, Kuyruk(yapildi-alimetinpelit), Yigin(yapildi-alimetinpelit), BirlesmeBulma(yapildi-alimetinpelit)
 - src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi
 - src/dosya/      -> DosyaOkuyucu, DosyaYazici
 - src/simulasyon/ -> Simulasyon
