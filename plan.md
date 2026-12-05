@@ -3,12 +3,12 @@
 Teslim: 11 Aralık
 
 ## Dosya/Paket Yapısı
-- src/model/      -> Dugum(yapıldı-berkay), Yol(yapıldı-berkay), Mahalle(yapıldı-berkay), ToplanmaAlani(yapıldı-berkay), Depo(yapıldı-berkay), Graf, OlasiDeprem, DepremSonucu
-- src/yapilar/    -> HashTablosu, BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap, Kuyruk, Yigin, BirlesmeBulma
+- src/model/      -> Dugum(yapıldı-berkay), Yol(yapıldı-berkay), Mahalle(yapıldı-berkay), ToplanmaAlani(yapıldı-berkay), Depo(yapıldı-berkay), Graf(yapıldı-berkay), OlasiDeprem, DepremSonucu
+- src/yapilar/    -> HashTablosu(yapıldı-berkay), BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap, Kuyruk, Yigin, BirlesmeBulma
 - src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi
 - src/dosya/      -> DosyaOkuyucu, DosyaYazici
 - src/simulasyon/ -> Simulasyon
-- src/arayuz/     -> AnaPencere, HaritaPanhttps://github.com/berkaykaragol/deprem-risk-simulatorueli
+- src/arayuz/     -> AnaPencere, HaritaPaneli
 - src/Main.java
 
 ## Görev Dağılımı

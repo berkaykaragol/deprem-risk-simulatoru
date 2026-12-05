@@ -34,4 +34,10 @@ public class Yol {
   public double getDayaniklilik() {
     return dayaniklilik;
   }
+
+  public Dugum digerUc(Dugum dugum) {
+    if (dugum == dugum1)
+      return dugum2;
+    return dugum1;
+  }
 }

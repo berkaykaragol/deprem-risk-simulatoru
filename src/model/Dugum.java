@@ -1,5 +1,7 @@
 package model;
 
+import yapilar.BagliListe;
+
 public class Dugum {
   private final String id;
   private final double enlem;
@@ -22,4 +24,15 @@ public class Dugum {
   public double getBoylam() {
     return boylam;
   }
+
+  private final BagliListe<Yol> komsuYollar = new BagliListe<>();
+
+  public void komsuYolEkle(Yol yol) {
+    komsuYollar.sonaEkle(yol);
+  }
+
+  public BagliListe<Yol> getKomsuYollar() {
+    return komsuYollar;
+  }
+
 }
