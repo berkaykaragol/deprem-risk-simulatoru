@@ -4,9 +4,9 @@ import yapilar.HashTablosu;
 import yapilar.DinamikDizi;
 
 public class Graf {
-  private HashTablosu<Dugum> dugumTablosu; // id -> Dugum (hizli arama)
-  private DinamikDizi<Dugum> dugumListesi; // tum dugumler (gezmek icin)
-  private DinamikDizi<Yol> yollar; // tum yollar
+  private HashTablosu<Dugum> dugumTablosu; // dugume id atama hizli arama icin
+  private DinamikDizi<Dugum> dugumListesi; // tum dugumler dizisi indeksle ve donguyle gezmek icin
+  private DinamikDizi<Yol> yollar;         //tum yollar dizisi
 
   public Graf() {
     dugumTablosu = new HashTablosu<>();
@@ -15,18 +15,24 @@ public class Graf {
   }
 
   public void dugumEkle(Dugum dugum) {
-    dugumTablosu.ekle(dugum.getId(), dugum); // id ile ara
-    dugumListesi.ekle(dugum); // gezmek icin
+    //dugum listeye eklenmeden onceki boyut dugumun indeksi oluyo 0 1 2 3 diye gitsin diye
+    dugum.setIndeks(dugumListesi.get_boyut());
+    dugumTablosu.ekle(dugum.getId(), dugum);
+    dugumListesi.ekle(dugum);
   }
 
-  public Dugum dugumGetir(String id) {
+  public Dugum dugumGetir(String id) {//direk id ile dugumu getirebiliyon
     return dugumTablosu.getir(id);
   }
 
   public void yolEkle(Yol yol) {
     yollar.ekle(yol);
-    yol.getDugum1().komsuYolEkle(yol); // cift yonlu: iki uca da ekle
+    yol.getDugum1().komsuYolEkle(yol); //iki uca da ekler
     yol.getDugum2().komsuYolEkle(yol);
+  }
+
+  public int getDugumSayisi() {
+    return dugumListesi.get_boyut();
   }
 
   public DinamikDizi<Dugum> getDugumListesi() {

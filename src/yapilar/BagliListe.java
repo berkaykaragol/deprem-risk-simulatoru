@@ -49,8 +49,7 @@ public class BagliListe<T> {
     boyut++;
   }
 
-  // ilk verinin adresini getirir zinciri bastan sona gezmek icin ilk verinin
-  // adresini almak ise yarayabilir sonrasinda diye
+  // ilk verinin adresini getirir zinciri bastan sona gezmek icin ilk verinin adresini almak ise yarayabilir sonrasinda diye
   public ListeDugumu<T> getBasAdres() {
     return bas;
   }

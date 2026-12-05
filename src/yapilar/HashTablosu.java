@@ -23,7 +23,7 @@ public class HashTablosu<T> {
   public HashTablosu() {
     kapasite = BASLANGIC_KAPASITESI;
     kovalar = new BagliListe[kapasite];
-    for (int i = 0; i < kapasite; i++) {
+    for (int i = 0; i < kapasite; i++) { //her rafin icine bos BagliListe olusturan dongu
       kovalar[i] = new BagliListe<Girdi<T>>();
     }
     boyut = 0;
@@ -75,7 +75,7 @@ public class HashTablosu<T> {
       p = p.sonraki;
 
     }
-    return null;
+    return null; //bulunamadi
   }
 
   // 2 katindan buyuk ilk asal boyuta genislet, her seyi yeniden yerlestir
@@ -121,5 +121,27 @@ public class HashTablosu<T> {
       aday++;
     }
     return aday;
+  }
+
+  // girilen anahtar tabloda var mi yok mu kontrolunu sagliyo
+  public boolean iceriyorMu(String anahtar) {
+    return getir(anahtar) != null;//getir fonksiyonu null cevirmiyosa boolean 1 olur
+  }
+
+  //tablodaki tum elemanlari tek DinamikDizi icine toplar donguyle gezmek icin falan kullaniriz
+  public DinamikDizi<T> tumDegerleriGetir() {
+    DinamikDizi<T> liste = new DinamikDizi<>(boyut > 0 ? boyut : 16);
+    for (int i = 0; i < kapasite; i++) { // butun kovalari tek tek dolasir
+      BagliListe.ListeDugumu<Girdi<T>> p = kovalar[i].getBasAdres(); //en bastan baslamis olur
+      while (p != null) { //tum elemanlari gezer
+        liste.ekle(p.veri.deger); //sadece nesnenin kendisini (deger) dinamik diziye ekler
+        p = p.sonraki;
+      }
+    }
+    return liste;
+  }
+
+  public int getBoyut(){
+    return boyut;
   }
 }

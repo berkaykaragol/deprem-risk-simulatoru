@@ -3,13 +3,13 @@ package model;
 public class Mahalle {
   private final String id;
   private final String ad;
-  private final int nüfus;
+  private final int nufus;
   private final Dugum dugum;
 
-  public Mahalle(String id, String ad, int nüfus, Dugum dugum) {
+  public Mahalle(String id, String ad, int nufus, Dugum dugum) {
     this.id = id;
     this.ad = ad;
-    this.nüfus = nüfus;
+    this.nufus = nufus;
     this.dugum = dugum;
   }
 
@@ -21,8 +21,8 @@ public class Mahalle {
     return ad;
   }
 
-  public int getNüfus() {
-    return nüfus;
+  public int getNufus() {
+    return nufus;
   }
 
   public Dugum getDugum() {
