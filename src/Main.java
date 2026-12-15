@@ -36,18 +36,19 @@ public class Main {
             System.out.println("Hedefe ulasilamiyor.");
 
         }
+        // BFS multi-source (tum depolardan)
         boolean[] ulasilan = algoritma.BFS.genislikAramasi(
-                senaryo.getGraf(), senaryo.getGraf().getDugumListesi().getir(0));
+                senaryo.getGraf(), senaryo.getDepolar());
         int sayac = 0;
-        for (int i = 0; i < ulasilan.length; i++)
+        for (int i = 0; i < ulasilan.length; i++) {
             if (ulasilan[i])
                 sayac++;
-        System.out.println("BFS ulasilan dugum: " + sayac + " / " + ulasilan.length);
-        Yol[] mst = algoritma.MST.mstOlustur(senaryo.getGraf());
-        int toplam = 0;
-        for (int i = 0; i < mst.length; i++)
-            toplam += mst[i].getUzunluk();
-        System.out.println("MST yol sayisi: " + mst.length + ", toplam uzunluk: " + toplam);
+        }
+        System.out.println("BFS depolardan ulasilan: " + sayac + " / " + ulasilan.length);
+
+        // DFS kritik yollar (kopru)
+        yapilar.DinamikDizi<model.Yol> kopruler = algoritma.DFS.kritikYollar(senaryo.getGraf());
+        System.out.println("Kritik yol (kopru) sayisi: " + kopruler.getBoyut());
 
     }
 }

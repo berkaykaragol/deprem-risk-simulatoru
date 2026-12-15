@@ -3,43 +3,56 @@ package algoritma;
 import model.Graf;
 import model.Dugum;
 import model.Yol;
-import yapilar.Yigin;
 import yapilar.BagliListe;
+import yapilar.DinamikDizi;
 
 public class DFS {
+    private static int zaman;
+    private static int[] kesif; // dugumun kesfedilme zamani (-1 = ziyaretsiz)
+    private static int[] dusuk; // low-link: geri kenarla ulasilabilecek en erken zaman
 
-    public static boolean[] derinlikAramasi(Graf graf, Dugum baslangic) {
+    // kritik yollari (kopru kenarlari) bulur (Ister 5 / Kural 9)
+    public static DinamikDizi<Yol> kritikYollar(Graf graf) {
         int n = graf.getDugumListesi().getBoyut();
-        boolean[] ziyaretEdildi = new boolean[n];
+        kesif = new int[n];
+        dusuk = new int[n];
+        for (int i = 0; i < n; i++)
+            kesif[i] = -1;
+        zaman = 0;
 
-        Yigin<Dugum> yigin = new Yigin<>();
-        yigin.ekle(baslangic); // baslangici yigina koy
-
-        while (!yigin.bosMu()) {
-            Dugum u = yigin.cikar();
-            int uIndeks = u.getIndeks();
-
-            if (ziyaretEdildi[uIndeks]) {
-                continue; // zaten islendi, atla
-            }
-            ziyaretEdildi[uIndeks] = true; // POP'ta isaretle (BFS'ten farki)
-
-            // u'nun komsu yollarini gez
-            BagliListe.ListeDugumu<Yol> gezici = u.getKomsuYollar().getBasAdres();
-            while (gezici != null) {
-                Yol yol = gezici.veri;
-
-                if (!yol.isKapali()) {
-                    Dugum komsu = yol.digerUc(u);
-                    if (!ziyaretEdildi[komsu.getIndeks()]) {
-                        yigin.ekle(komsu); // yigina koy (push)
-                    }
-                }
-
-                gezici = gezici.sonraki; // sonraki komsuya gec
+        DinamikDizi<Yol> kopruler = new DinamikDizi<>();
+        for (int i = 0; i < n; i++) {
+            if (kesif[i] == -1) {
+                dfs(graf.getDugumListesi().getir(i), null, kopruler);
             }
         }
+        return kopruler;
+    }
 
-        return ziyaretEdildi;
+    private static void dfs(Dugum u, Yol gelinenYol, DinamikDizi<Yol> kopruler) {
+        int ui = u.getIndeks();
+        kesif[ui] = zaman;
+        dusuk[ui] = zaman;
+        zaman++;
+
+        BagliListe.ListeDugumu<Yol> gezici = u.getKomsuYollar().getBasAdres();
+        while (gezici != null) {
+            Yol yol = gezici.veri;
+            if (!yol.isKapali() && yol != gelinenYol) { // geldigimiz kenardan geri donme
+                Dugum komsu = yol.digerUc(u);
+                int vi = komsu.getIndeks();
+                if (kesif[vi] == -1) { // cocuk dugum
+                    dfs(komsu, yol, kopruler);
+                    if (dusuk[vi] < dusuk[ui])
+                        dusuk[ui] = dusuk[vi];
+                    if (dusuk[vi] > kesif[ui])
+                        kopruler.ekle(yol); // KOPRU kosulu
+                } else { // geri kenar
+                    if (kesif[vi] < dusuk[ui])
+                        dusuk[ui] = kesif[vi];
+                }
+            }
+            gezici = gezici.sonraki;
+        }
     }
 }
