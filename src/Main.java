@@ -34,7 +34,15 @@ public class Main {
             System.out.println("Toplam mesafe: " + sonuc.mesafe[hedefIndeks]);
         } else {
             System.out.println("Hedefe ulasilamiyor.");
+
         }
+        boolean[] ulasilan = algoritma.BFS.genislikAramasi(
+                senaryo.getGraf(), senaryo.getGraf().getDugumListesi().getir(0));
+        int sayac = 0;
+        for (int i = 0; i < ulasilan.length; i++)
+            if (ulasilan[i])
+                sayac++;
+        System.out.println("BFS ulasilan dugum: " + sayac + " / " + ulasilan.length);
 
     }
 }

@@ -2,26 +2,26 @@ package yapilar;
 
 public class Kuyruk<T> {
 
-  private BagliListe<T> liste;
-    
-  public Kuyruk(){
-    this.liste = new BagliListe<>();
-  }
-    
-  public void ekle(T veri) {
-    liste.sonaEkle(veri);
-  }
+    private BagliListe<T> liste;
 
-  public T cikar() {
-    return liste.bastanSil();
-  }
+    public Kuyruk() {
+        this.liste = new BagliListe<>();
+    }
 
-  public boolean bosMu(){
-    return liste.bosMu();
-  }
+    public void ekle(T veri) {
+        liste.sonaEkle(veri);
+    }
 
-  public int getBoyut(){
-    return liste.getBoyut();
-  }
+    public T cikar() {
+        return liste.bastanSil();
+    }
+
+    public boolean bosMu() {
+        return liste.bosMu();
+    }
+
+    public int getBoyut() {
+        return liste.getBoyut();
+    }
 
 }
