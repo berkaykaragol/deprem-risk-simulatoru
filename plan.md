@@ -5,7 +5,7 @@ Teslim: 11 Aralık
 ## Dosya/Paket Yapısı
 - src/model/      -> Dugum(yapıldı-berkay), Yol(yapıldı-berkay), Mahalle(yapıldı-berkay), ToplanmaAlani(yapıldı-berkay), Depo(yapıldı-berkay), Graf(yapıldı-berkay), OlasiDeprem(yapildi-alimetinpelit), DepremSonucu
 - src/yapilar/    -> HashTablosu(yapıldı-berkay), BagliListe(yapildi-alimetinpelit), DinamikDizi(yapildi-alimetinpelit), MinHeap(yapildi-alimetinpelit), Kuyruk(yapildi-alimetinpelit), Yigin(yapildi-alimetinpelit), BirlesmeBulma(yapildi-alimetinpelit)
-- src/algoritma/  -> Dijkstra, GenislikAramasi(BFS), DerinlikAramasi(DFS), MinimumAgac(MST), Siralama, MesafeHesabi(yapildi-alimetinpelit)
+- src/algoritma/  -> Dijkstra(yapıldı-berkay), GenislikAramasi(BFS)(yapıldı-berkay), DerinlikAramasi(DFS)(yapıldı-berkay), MinimumAgac(MST)(yapıldı-berkay), Siralama(yapıldı-berkay), MesafeHesabi(yapildi-alimetinpelit)
 - src/dosya/      -> DosyaOkuyucu(yapildi-berkay), DosyaYazici
 - src/simulasyon/ -> Simulasyon
 - src/arayuz/     -> AnaPencere, HaritaPaneli
@@ -54,6 +54,3 @@ DosyaYazici → çıktı dosyalarını yaz
 
 Faz 6 — Arayüz
 Swing GUI (harita, katmanlar, paneller, deprem seç, kaydet, thread)
-Faz 7 — Rapor + son test
-
-IEEE rapor (UML, akış şeması) + son kontrol.
