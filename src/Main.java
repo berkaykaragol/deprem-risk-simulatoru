@@ -43,6 +43,11 @@ public class Main {
             if (ulasilan[i])
                 sayac++;
         System.out.println("BFS ulasilan dugum: " + sayac + " / " + ulasilan.length);
+        Yol[] mst = algoritma.MST.mstOlustur(senaryo.getGraf());
+        int toplam = 0;
+        for (int i = 0; i < mst.length; i++)
+            toplam += mst[i].getUzunluk();
+        System.out.println("MST yol sayisi: " + mst.length + ", toplam uzunluk: " + toplam);
 
     }
 }
