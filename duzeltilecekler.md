@@ -1,104 +1,90 @@
-Aşağıda tespit ettiğim kritik hataları ve ne yapmamız gerektiğini tek tek çıkardım:
-
-### 1. `Siralama.java` — Kural İhlali! (Insertion Sort Yasak)
-
-- **Sorun:** Berkay Insertion Sort yazmış, ancak dokümandaki genel kurallar bölümünde açıkça şu şart var:
-    
-    > _"Sıralama: birleştirmeli sıralama, hızlı sıralama veya yığın sıralaması"_ Insertion Sort seçilebilir yöntemler arasında **yok**. Ayrıca bize sadece `Yol[]` değil, mahalleleri tahliye nüfusuna göre sıralama ve dosya çıktılarını ID'ye göre sıralama da lazım.
-    
-- **Çözüm:** `Siralama.java`'yı daha önce konuştuğumuz genel amaçlı **Birleştirmeli Sıralama (Merge Sort)** olarak değiştirmeliyiz.
-    
-
-### 2. `DFS.java` — Yanlış Algoritma! (Köprü Bulma / Tarjan Yok)
-
-- **Sorun:** Berkay normal bir DFS gezinmesi yazmış (sadece `ziyaretEdildi` döndürüyor). Oysa İster 5 ve Kural 9 bizden **Kritik Yolları (Köprü Kenarları — Bridge Finding)** bulmamızı istiyor (kapanması durumunda grafın bağlı bileşen sayısını artıran yollar).
-    
-- **Çözüm:** `DFS.java` içine kendi `Yigin` yapımızı kullanan **iteratif Tarjan Köprü Bulma algoritmasını** yazmalıyız.
-    
-
-### 3. `BFS.java` — Tek Kaynaklı Yazılmış (Multi-Source Olmalı)
-
-- **Sorun:** İster 4'te _"İzole mahalleler, **tüm depolardan aynı anda başlatılan** ve kuyruk yapısı kullanan BFS algoritması ile bulunmalıdır"_ diyor. Berkay sadece tek bir `Dugum baslangic` alacak şekilde yazmış.
-    
-- **Çözüm:** `BFS` metoduna `DinamikDizi<Depo> depolar` verip, döngü başlamadan önce **bütün depoların düğümlerini** kuyruğa atarak Multi-Source BFS yapmalıyız.
-    
-
-### 4. `MST.java` — Yanlış Graf Üzerinde Çalışıyor!
-
-- **Sorun:** Berkay MST'yi doğrudan ilçenin bütün yolları (`graf.getYollar()`) üzerinde çalıştırmış. Oysa Kural 10'a göre Yardım Dağıtım Ağı **ilçe yolları üzerinde değil**, sadece **tüm depolar ile o depremde en az 1 mahallenin yerleştirildiği toplanma alanları** arasında kurulan sanal bir tam graf üzerinde (her iki nokta arasındaki en kısa yol mesafesi ağırlık olacak şekilde) oluşturulmalıdır! Ayrıca ağaç sayısını (`DAGITIM_AGAC_SAYISI`) da döndürmelidir.
-    
-
-### 5. `ToplanmaAlani.java` — Küçük Tip Hatası
-
-- `kapasite` `int` olduğu halde `getKapasite()` dönüş tipi `double` kalmış; `int` yapıp bir de `dolduMu()` (`(kapasite - kalanKapasite) * 10 >= kapasite * 9`) metodunu eklersek Kural 7 ve 11 tertemiz olur.
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
-#
 
 
-PDF'teki tam sayfa numaralarını, bölüm başlıklarını ve ilgili cümlelerin birebir alıntılarını aşağıda listeledim; doğrudan dokümandan açıp kontrol edebilirsin:
 
-- **1. Sıralama Algoritması Kuralı (`Siralama.java` — Insertion Sort yasağı):**
-    
-    - **Sayfa 14 — Proje İsterleri > Genel Kurallar (son madde):**
-        
-        > _"Aşağıdaki konularda verilen seçeneklerden biri kullanılmalı ve kullanılan yöntem proje raporunda belirtilmelidir. Bu seçimler program çıktılarını değiştirmez._
-        > 
-        > _Hash tablosunda çakışma çözümü: ayrık zincirleme veya doğrusal yoklama_
-        > 
-        > _Minimum yayılan ağaç: Kruskal veya Prim algoritması_
-        > 
-        > **_Sıralama: birleştirmeli sıralama, hızlı sıralama veya yığın sıralaması_**"
-        
-    - _Ayrıca Sayfa 13'teki "Bir isterde istenen veri yapısı proje kapsamında geliştirilmemişse, program doğru sonuç üretse bile o isterin puanı verilmez." kuralı da buraya bağlanıyor._
-        
-- **2. Kritik Yollar / Köprü Bulma Kuralı (`DFS.java`):**
-    
-    - **Sayfa 8 — Hesaplama Kuralları > Kural 9 - Kritik yol:**
-        
-        > _"Depremin kapattığı yollar çıkarıldıktan sonraki yol ağında, kapanması durumunda ağın bağlı bileşen sayısını artıracak yol (köprü kenar) kritik yoldur."_
-        
-    - **Sayfa 14 — Proje İsterleri > İster 5 - Kritik Yolların Tespiti:**
-        
-        > _"Kritik yollar, DFS tabanlı köprü bulma algoritması ile tespit edilmelidir. Düğüm sayısı yüksek olduğu için özyinelemeli DFS, özellikle Python'da ve ayrı bir iş parçacığında, özyineleme sınırını aşabilir. Bu durumda DFS, proje kapsamında yazılan bir yığıt ile yinelemeli olarak gerçekleştirilebilir."_
-        
-- **3. Multi-Source BFS Kuralı (`BFS.java`):**
-    
-    - **Sayfa 8 — Hesaplama Kuralları > Kural 8 - İzole mahalle:**
-        
-        > _"Depremin kapattığı yollar çıkarıldıktan sonra hiçbir depoya erişimi olmayan mahalle izole mahalledir."_
-        
-    - **Sayfa 14 — Proje İsterleri > İster 4 – İzole Mahallelerin Tespiti:**
-        
-        > _"İzole mahalleler, **tüm depolardan aynı anda başlatılan** ve kuyruk yapısı kullanan BFS algoritması ile bulunmalıdır."_
-        
-- **4. Yardım Dağıtım Ağı / MST Kuralı (`MST.java`):**
-    
-    - **Sayfa 8 — Hesaplama Kuralları > Kural 10 - Yardım dağıtım ağı:**
-        
-        > _"Dağıtım ağının noktaları, tüm depolar ile o depremde en az bir mahallenin yerleştirildiği toplanma alanlarıdır. Bu noktaların her ikisi arasında, yol mesafesi ağırlık olacak şekilde bir kenar kurulur ve aralarında yol bulunmayan noktalar arasında kenar kurulmaz. Dağıtım ağının her kenarı, iki nokta arasındaki en kısa yolu temsil eder. Oluşan graf üzerinde minimum yayılan ağaç bulunur. Graf bağlı değilse her bağlı bileşen için ayrı bir ağaç bulunur ve tek noktadan oluşan bileşen de bir ağaç olarak sayılır."_
-        
-    - **Sayfa 14 — Proje İsterleri > İster 6 - Yardım Dağıtım Ağı:**
-        
-        > _"Dağıtım ağı Kural 10'a göre, seçilen minimum yayılan ağaç algoritması ile oluşturulmalıdır. Kruskal algoritmasında kenarlar seçilen sıralama algoritması ile s
-        > ıralanmalı ve döngü kontrolü Union-Find yapısı ile yapılmalıdır."_
-        
-- **5. Tam Sayı Kapasite / Dolma Kuralı (`ToplanmaAlani.java`):**
-    
-    - **Sayfa 8 — Hesaplama Kuralları > Kural 7 - Toplanma alanı ataması:**
-        
-        > _"Bir depremde bir alana yerleştirilen toplam nüfus kapasitesinin en az yüzde 90'ı ise $(yerlesen \times 10 \ge kapasite \times 9)$ alan o depremde dolmuş sayılır."_
-        
-    - **Sayfa 9 — Hesaplama Kuralları > Kural 13 - Eşitlik ve biçim:**
-        
-        > _"Yol mesafeleri ve nüfuslar tam sayı olarak hesaplanır ve yazılır."_
+### 2.1 `MesafeHesabi.olasiDepremleriUret` — `izgara_boyutu = 1` olursa NaN
+`(n - 1)` sıfır olunca enlem/boylam `NaN` çıkıyor. Tek satırlık koruma yeter:
+```java
+double oranI = (n == 1) ? 0 : (double) i / (n - 1);
+double enlem = enlemMin + (enlemMax - enlemMin) * oranI;
+```
+(aynısı `j` için de)
+
+### 2.2 `OlasiDeprem.hasarTespitiYap` — üç nokta
+1. **Etki şiddetini kaybediyor.** `hasar_raporu.txt` her kapanan yol için `yol_id;etki_siddeti;dayaniklilik` istiyor, `HasarKaydi` da etkiyi tutuyor. Ya metot `DinamikDizi<DepremSonucu.HasarKaydi>` döndürsün, ya da simülasyonda kapananlar için `yolEtkiSiddetiHesapla(yol)` tekrar çağrılsın.
+2. **Yollar son depremin durumunda kalıyor.** Metot `Yol.kapali` bayrağını değiştiriyor (simülasyon için doğru: Dijkstra/BFS/DFS bu bayrağa bakıyor). Ama simülasyon bitince yollar son depremdeki gibi kalıyor. Güçlendirmeden (Kural 12) önce ve yeni bir çalıştırmadan önce **tüm yolları açık hale getir.**
+3. Arayüz haritayı çizerken `yol.isKapali()`'ye **bakmayacak**, kapanan yolları seçili depremin `DepremSonucu.getHasarKayitlari()`'ndan okuyacak. Yani hasar bilgisinin `DepremSonucu`'na mutlaka yazılması lazım.
+
+### 2.3 İster 7 — sonuçlar hash tablosunda
+"Her olası depremin sonuçları, **deprem numarası anahtar olacak şekilde bir hash tablosunda** saklanmalı." → `HashTablosu<DepremSonucu>`, anahtar `String.valueOf(depremNo)`. Arayüz deprem seçince buradan okuyacak.
+
+### 2.4 MST'nin yeni hali 
+`MST.olustur(graf, noktalar)` → `MST.Sonuc`:
+- `kenarlar[e] = {i, j, uzunluk}` — `i`, `j` senin verdiğin `noktalar` listesindeki sıra numaraları
+- `rotalar[e]` = o kenarın gerçek yollar üzerindeki **düğüm indeksleri** (i. noktadan j. noktaya)
+- `toplamUzunluk`, `agacSayisi`
+
+`DagitimKenari`'na çevirirken: nokta id'lerini kendi listenden al (depo mu alan mı sen biliyorsun), `rotalar[e]`'yi `graf.getDugumListesi().getir(indeks)` ile `DinamikDizi<Dugum>`'a çevir. (`DagitimKenari` id'leri zaten `nokta1 < nokta2` sıralıyor, güzel.)
+
+**Noktalar (Kural 10):** tüm depolar + **o depremde en az bir mahalle yerleşen** toplanma alanları.
+
+### 2.5 Kural 7 — atama (yazarken kaçmasın)
+- Sadece **tahliye nüfusu > 0** olan mahalleler işlenir.
+- Sıra: tahliye nüfusu **büyükten küçüğe**, eşitse **id küçük olan önce.** Bunu `Siralama` ile yap (İster 3 "seçilen sıralama algoritması ile" diyor). Merge sort kararlı olduğu için: önce id'ye göre sırala, sonra anahtar `-tahliyeNufusu` ile sırala → eşitlerde id sırası korunur.
+- Her mahalle, **kalan kapasitesi tahliye nüfusuna yeten** alanlar arasında **yol mesafesi en kısa** olana; mesafe eşitse **id küçük** alana. Nüfus bölünmez. Uygun alan yoksa → yerleştirilemedi.
+- **İzole mahalle de**, erişebildiği bir alan varsa yerleştirilir.
+- Her depremden önce `kapasiteSifirla()`.
+- Mesafeler için her **alandan** bir Dijkstra yeter (20 alan < 60 mahalle; graf yönsüz).
+- **Rota yönü dikkat:** alandan çalışan Dijkstra'da `Dijkstra.yolCikar(onceki, mahalleIndeks)` rotayı **alan → mahalle** sırasıyla verir. `atamalar.txt` ise **ilk düğüm mahalle, son düğüm alan** istiyor → diziyi **ters çevir.**
+- `atamalar.txt` sırası = bu işlem sırası. Yerleştirilemeyen: `mahalle_id;tahliye;YERLESTIRILEMEDI;-;-`
+- Alan "doldu" sayılır: `dolduMu()` (yerleşen × 10 ≥ kapasite × 9).
+
+### 2.6 Kural 11 — risk sayaçları (henüz hiçbir yerde yok)
+Tüm depremler bitince:
+- her **yol** için: kapandığı deprem sayısı, kritik olduğu deprem sayısı
+- her **mahalle** için: izole kaldığı deprem sayısı, yerleştirilemediği deprem sayısı
+- her **alan** için: dolduğu deprem sayısı
+
+Bunlar `simulasyon_ozeti.txt`, `risk_yollar.txt`, `risk_mahalleler.txt`, `risk_alanlar.txt` ve arayüzde "yola tıklayınca kapanma/kritik sayısı" için lazım. İnce noktalar:
+- **Toplam izole nüfus**: tahliye nüfusu değil, **mahalle nüfusu** toplanır.
+- En riskli yol / mahalle / en çok dolan alan / en kötü deprem: eşitlikte **id veya deprem no küçük** olan. İlgili sayaçların hepsi 0 ise sonuç `–`.
+- En kötü deprem = **yerleştirilemeyen nüfusu** en büyük deprem.
+
+### 2.7 Kural 12 — güçlendirme (hız ipucu)
+Hedef sadece **toplam izole nüfus** → bir yolu denerken her deprem için **sadece hasar + BFS** yeterli, Dijkstra/MST/atama gerekmez. Ayrıca PDF'in dediği gibi:
+- Hiçbir depremde kapanmayan yollar **aday değil.**
+- Bir aday denenirken sadece **o yolun kapandığı depremler** yeniden hesaplanır.
+- Her turda izole nüfusu en çok azaltan yol seçilir; eşitlikte **id küçük**; hiçbiri azaltmıyorsa dur. En fazla `guclendirme_sayisi` tur.
+- Güçlendirme **sadece listeyi** belirler; özet değerler, risk sayaçları ve kayıtlı deprem sonuçları **güçlendirme öncesine göre** kalır.
+
+### 2.8 Küçük notlar
+- `DFS` statik alanlar kullanıyor → iki iş parçacığından **aynı anda** çağrılmasın (simülasyon tek thread'de çalışacağı için sorun yok).
+- Sayı biçimlendirirken (`String.format`) **`Locale.US`** şart; Türkçe sistemde `4,62` yazar, PDF `4.62` istiyor.
+
+---
+
+## 3. Arayüz ↔ Simülasyon 
+
+Arayüz simülasyonun içine bakmayacak, sadece şunları çağıracak. İsimleri şimdi kararlaştıralım ki birleştirirken uğraşmayalım:
+
+```java
+// her deprem islenince arayuze haber vermek icin (ilerleme cubugu)
+public interface IlerlemeDinleyici {
+    void ilerledi(int islenenDeprem, int toplamDeprem);
+}
+
+public class Simulasyon {
+    public Simulasyon(Senaryo senaryo)
+    public void calistir(IlerlemeDinleyici dinleyici)   // tum depremler + Kural 11 + Kural 12
+    public DinamikDizi<OlasiDeprem> getOlasiDepremler()
+    public DepremSonucu sonucGetir(int depremNo)        // Ister 7 hash tablosundan
+    public SimulasyonSonucu getSimulasyonSonucu()       // 10 ozet deger + risk sayaclari + guclendirilecek yollar
+}
+```
+
+`calistir` arka plan thread'inde çalışacak (PDF: arayüz donmamalı) — thread kısmını arayüz tarafında ben hallederim, sen sadece her depremden sonra `dinleyici.ilerledi(...)` çağır.
+
+`SimulasyonSonucu` için öneri: 10 özet değer için getter'lar + risk sayaçları için id ile sorgu (`yolKapanmaSayisi(String yolId)`, `yolKritikSayisi(...)`, `mahalleIzoleSayisi(...)`, `mahalleYerlestirilemediSayisi(...)`, `alanDolmaSayisi(...)`).
+
+---
+
+
