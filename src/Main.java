@@ -1,17 +1,53 @@
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
-
-import arayuz.AnaPencere;
+import dosya.DosyaOkuyucu;
+import dosya.DosyaYazici;
+import model.DepremSonucu;
+import model.Senaryo;
+import simulasyon.Simulasyon;
 
 public class Main {
-    public static void main(String[] args) {
-        // Gorunum temasi: Nimbus (Java ile birlikte gelir, varsayilan temadan daha modern)
-        try {
-            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
-        } catch (Exception e) {
-            // bulunamazsa varsayilan tema ile devam
-        }
-        // Swing pencereleri "arayuz is parcacigi"nda (EDT) olusturulmali
-        SwingUtilities.invokeLater(() -> new AnaPencere().setVisible(true));
+  public static void main(String[] args) {
+    try {
+      String senaryoKlasoru = "ornek_senaryo";
+      String ciktiKlasoru = "cikti";
+
+      System.out.println("Senaryo okunuyor: " + senaryoKlasoru);
+      DosyaOkuyucu okuyucu = new DosyaOkuyucu();
+      Senaryo senaryo = okuyucu.oku(senaryoKlasoru);
+
+      System.out.println("Okundu: " + senaryo.getSenaryoAdi()
+          + " | Dugum: " + senaryo.getGraf().getDugumListesi().getBoyut()
+          + " | Yol: " + senaryo.getGraf().getYollar().getBoyut()
+          + " | Mahalle: " + senaryo.getMahalleler().getBoyut());
+
+      long baslangic = System.currentTimeMillis();
+      Simulasyon simulasyon = new Simulasyon(senaryo);
+      simulasyon.tumDepremleriCalistir();
+      long sure = System.currentTimeMillis() - baslangic;
+
+      System.out.println("Toplam " + simulasyon.getOlasiDepremler().getBoyut()
+          + " deprem " + sure + " ms icinde simule edildi.");
+
+      //ornek olarak 1 numarali depremin sonucunu ekrana yazdir ve dosyalara dok
+      DepremSonucu ornekSonuc = simulasyon.sonucGetir(1);
+      if (ornekSonuc != null) {
+        System.out.println("\n--- Deprem #1 Ozeti ---");
+        System.out.println("Kapanan Yol: " + ornekSonuc.getKapananYolSayisi());
+        System.out.println("Toplam Tahliye: " + ornekSonuc.getToplamTahliyeNufusu());
+        System.out.println("Yerlestirilen: " + ornekSonuc.getYerlestirilenNufus());
+        System.out.println("Yerlestirilemeyen: " + ornekSonuc.getYerlestirilemeyenNufus());
+        System.out.println("Toplam Mesafe: " + ornekSonuc.getToplamAtamaMesafesi());
+        System.out.println("Izole Mahalle: " + ornekSonuc.getIzoleMahalleSayisi());
+        System.out.println("Kritik Yol: " + ornekSonuc.getKritikYolSayisi());
+        System.out.println("Dagitim Agi Uzunluk: " + ornekSonuc.getDagitimToplamUzunluk());
+        System.out.println("Dagitim Agac Sayisi: " + ornekSonuc.getDagitimAgacSayisi());
+
+        DosyaYazici.tumRaporlariYaz(ciktiKlasoru, ornekSonuc);
+        System.out.println("\nRapor dosyalari '" + ciktiKlasoru + "/' klasorune yazildi.");
+      }
+
+    } catch (Exception e) {
+      System.err.println("Hata olustu: " + e.getMessage());
+      e.printStackTrace();
     }
+  }
 }

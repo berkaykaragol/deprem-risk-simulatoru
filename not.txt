@@ -1,0 +1,5 @@
+Main.java
+Simulasyon.java
+DosyaYazici.java
+
+degistirilecek suanlik ornek olarak yazildi arayuz motoru yazildiktan sonra son kez gozden gecirecegim

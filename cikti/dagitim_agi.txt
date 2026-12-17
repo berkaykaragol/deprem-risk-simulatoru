@@ -1,0 +1,8 @@
+deprem_no=1
+toplam_uzunluk=46020
+agac_sayisi=1
+nokta1;nokta2;uzunluk
+DP04;TA020;3460
+DP03;TA020;10750
+DP02;DP03;14480
+DP01;TA020;17330
