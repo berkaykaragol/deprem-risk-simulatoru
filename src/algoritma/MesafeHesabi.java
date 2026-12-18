@@ -69,9 +69,9 @@ public class MesafeHesabi {
     int b = riskBuyuklukleri.length;
     //olasi depremleri numaralandirir noktasini bulur ve depremler dinamik dizisine ekler
     for (int i = 0; i < n; i++) {
-      double enlem = enlemMin + (enlemMax - enlemMin) * i / (n - 1);
+      double enlem = enlemMin + (enlemMax - enlemMin) * ((n == 1) ? 0 : (double) i / (n - 1));
       for (int j = 0; j < n; j++) {
-        double boylam = boylamMin + (boylamMax - boylamMin) * j / (n - 1);
+        double boylam = boylamMin + (boylamMax - boylamMin) * ((n == 1) ? 0 : (double) j / (n - 1));
         for (int k = 0; k < b; k++) {
           int depremNo = (i * n + j) * b + k + 1;
           double buyukluk = riskBuyuklukleri[k];
