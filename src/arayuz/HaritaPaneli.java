@@ -35,50 +35,66 @@ import yapilar.HashTablosu;
 public class HaritaPaneli extends JPanel {
 
     // ---- Renkler: PDF "Harita gosterimi" tablosuna gore ----
-    public static final Color ACIK_YOL_RENK     = new Color(175, 175, 175); // ince gri
-    public static final Color KAPANAN_YOL_RENK  = new Color(220, 40, 40);   // kirmizi kesikli
-    public static final Color KRITIK_YOL_RENK   = new Color(245, 150, 30);  // kalin turuncu
-    public static final Color DAGITIM_RENK      = new Color(35, 140, 65);   // kalin yesil
-    public static final Color ROTA_RENK         = new Color(30, 100, 220);  // kalin mavi
-    public static final Color MAHALLE_RENK      = new Color(35, 90, 200);   // mavi nokta
-    public static final Color IZOLE_RENK        = new Color(240, 80, 150);  // pembe nokta, siyah kenar
-    public static final Color ALAN_RENK         = new Color(40, 150, 70);   // yesil kare
-    public static final Color DEPO_RENK         = new Color(125, 60, 185);  // mor ucgen
-    public static final Color MERKEZ_RENK       = new Color(220, 30, 30);   // kirmizi yildiz
+    public static final Color ACIK_YOL_RENK = new Color(175, 175, 175); // ince gri
+    public static final Color KAPANAN_YOL_RENK = new Color(220, 40, 40); // kirmizi kesikli
+    public static final Color KRITIK_YOL_RENK = new Color(245, 150, 30); // kalin turuncu
+    public static final Color DAGITIM_RENK = new Color(35, 140, 65); // kalin yesil
+    public static final Color ROTA_RENK = new Color(30, 100, 220); // kalin mavi
+    public static final Color MAHALLE_RENK = new Color(35, 90, 200); // mavi nokta
+    public static final Color IZOLE_RENK = new Color(240, 80, 150); // pembe nokta, siyah kenar
+    public static final Color ALAN_RENK = new Color(40, 150, 70); // yesil kare
+    public static final Color DEPO_RENK = new Color(125, 60, 185); // mor ucgen
+    public static final Color MERKEZ_RENK = new Color(220, 30, 30); // kirmizi yildiz
     public static final Color OLASI_MERKEZ_RENK = new Color(150, 150, 150); // gri arti
-    public static final Color ETKI_RENK         = new Color(150, 95, 45);   // kahverengi daire
+    public static final Color ETKI_RENK = new Color(150, 95, 45); // kahverengi daire
 
     // ---- Cizgi kalinliklari / stilleri ----
     private static final BasicStroke INCE_CIZGI = new BasicStroke(1f);
-    private static final BasicStroke KALIN_CIZGI =
-            new BasicStroke(4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
-    private static final BasicStroke KESIKLI_CIZGI =
-            new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 10f, new float[] { 6f, 4f }, 0f);
-    private static final BasicStroke NOKTALI_CIZGI =
-            new BasicStroke(1.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10f, new float[] { 1f, 4f }, 0f);
+    private static final BasicStroke KALIN_CIZGI = new BasicStroke(4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+    private static final BasicStroke KESIKLI_CIZGI = new BasicStroke(2f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND,
+            10f, new float[] { 6f, 4f }, 0f);
+    private static final BasicStroke NOKTALI_CIZGI = new BasicStroke(1.5f, BasicStroke.CAP_ROUND,
+            BasicStroke.JOIN_ROUND, 10f, new float[] { 1f, 4f }, 0f);
 
     private static final double KENAR_BOSLUGU = 30; // harita ile panel kenari arasi bosluk (piksel)
-    // 1 derece enlem kac km: 2 * pi * R / 360 (R = 6371 km, Kural 1 ile ayni yaricap)
+    // 1 derece enlem kac km: 2 * pi * R / 360 (R = 6371 km, Kural 1 ile ayni
+    // yaricap)
     private static final double KM_PER_DERECE = 6371.0 * Math.PI / 180.0;
 
     private Senaryo senaryo; // null ise henuz senaryo yuklenmedi
     private DinamikDizi<OlasiDeprem> olasiDepremler; // Kural 3'e gore uretilen tum olasi depremler
-    private int seciliBuyuklukIndeksi = -1;          // -1 = "Tumu"
+    private int seciliBuyuklukIndeksi = -1; // -1 = "Tumu"
 
     // secili depremin sonucu (null ise yalnizca temel harita cizilir)
     private DepremSonucu depremSonucu;
-    // "bu yol kapali mi / bu mahalle izole mi" sorusunu hizli cevaplamak icin kendi hash tablolarimiz
+    // "bu yol kapali mi / bu mahalle izole mi" sorusunu hizli cevaplamak icin kendi
+    // hash tablolarimiz
     private HashTablosu<Yol> kapananYolTablosu;
     private HashTablosu<Mahalle> izoleMahalleTablosu;
 
+    // secili mahalle (mavi halka) ve o depremdeki atama kaydi (mavi rota) - Atama katmani
+    private Mahalle seciliMahalle;
+    private DepremSonucu.MahalleAtamaSonucu seciliAtama; // yerlestirilmediyse ya da tahliye yoksa null
+
+    // haritadaki tiklamalari AnaPencere'ye bildirmek icin
+    private TiklamaDinleyici tiklamaDinleyici;
+
+    // Haritada neye tiklandigini AnaPencere'ye haber veren arayuz
+    public interface TiklamaDinleyici {
+        void merkezTiklandi(int depremNo);   // olasi merkez ussu -> secilecek depremin numarasi
+        void mahalleTiklandi(Mahalle mahalle);
+        void yolTiklandi(Yol yol);
+    }
+
     // senaryonun sinir kutusu: tum dugumlerin en kucuk / en buyuk enlem-boylami
     private double minEnlem, maxEnlem, minBoylam, maxBoylam;
-    // boylam derecesi kuzeye cikildikca kisalir; harita basik gorunmesin diye cos(ortalama enlem) ile duzeltiyoruz
+    // boylam derecesi kuzeye cikildikca kisalir; harita basik gorunmesin diye
+    // cos(ortalama enlem) ile duzeltiyoruz
     private double boylamDuzeltme;
 
     // gorunum durumu (yakinlastirma + kaydirma)
-    private double olcek;            // 1 "dunya birimi" (derece) kac piksel
-    private double sigdirmaOlcegi;   // haritanin panele tam sigdigi olcek (yakinlastirma sinirlari icin)
+    private double olcek; // 1 "dunya birimi" (derece) kac piksel
+    private double sigdirmaOlcegi; // haritanin panele tam sigdigi olcek (yakinlastirma sinirlari icin)
     private double kaydirmaX, kaydirmaY; // dunya koordinatindaki (0,0) noktasinin ekrandaki yeri
     private boolean sigdirmaGerekli = true;
 
@@ -96,9 +112,9 @@ public class HaritaPaneli extends JPanel {
         setBackground(new Color(252, 252, 250));
 
         FareDinleyici dinleyici = new FareDinleyici();
-        addMouseListener(dinleyici);       // tiklama, basma
+        addMouseListener(dinleyici); // tiklama, basma
         addMouseMotionListener(dinleyici); // surukleme
-        addMouseWheelListener(dinleyici);  // tekerlek
+        addMouseWheelListener(dinleyici); // tekerlek
 
         // pencere boyutu degisince haritayi yeniden sigdir
         addComponentListener(new ComponentAdapter() {
@@ -117,7 +133,8 @@ public class HaritaPaneli extends JPanel {
         this.senaryo = senaryo;
         sinirlariHesapla();
 
-        // olasi depremleri Ali'nin MesafeHesabi sinifi uretiyor (Kural 3) -> ayni kurali ikinci kez yazmiyoruz
+        // olasi depremleri Ali'nin MesafeHesabi sinifi uretiyor (Kural 3) -> ayni
+        // kurali ikinci kez yazmiyoruz
         double[] buyuklukler = senaryo.getRiskBuyuklukleri();
         if (buyuklukler == null) {
             buyuklukler = new double[0];
@@ -125,14 +142,18 @@ public class HaritaPaneli extends JPanel {
         olasiDepremler = MesafeHesabi.olasiDepremleriUret(
                 senaryo.getGraf().getDugumListesi(), senaryo.getIzgaraBoyutu(), buyuklukler);
         seciliBuyuklukIndeksi = -1;
+        seciliMahalle = null;
+        seciliAtama = null;
         depremSonucuAyarla(null); // yeni senaryoda secili deprem yok
 
         sigdirmaGerekli = true;
         repaint();
     }
 
-    // Bir deprem secilince AnaPencere bunu cagirir; katmanlar bu sonuca gore cizilir.
-    // Not: yol.isKapali()'ye BAKMIYORUZ, o bayrak simulasyonda en son islenen depremi gosterir.
+    // Bir deprem secilince AnaPencere bunu cagirir; katmanlar bu sonuca gore
+    // cizilir.
+    // Not: yol.isKapali()'ye BAKMIYORUZ, o bayrak simulasyonda en son islenen
+    // depremi gosterir.
     public void depremSonucuAyarla(DepremSonucu sonuc) {
         depremSonucu = sonuc;
         kapananYolTablosu = new HashTablosu<>();
@@ -151,7 +172,19 @@ public class HaritaPaneli extends JPanel {
         repaint();
     }
 
-    // Buyukluk seciciden gelir: haritada yalnizca o buyuklukteki olasi merkez usleri gosterilir (PDF)
+    public void tiklamaDinleyiciAyarla(TiklamaDinleyici dinleyici) {
+        tiklamaDinleyici = dinleyici;
+    }
+
+    // Mahalle secilince AnaPencere cagirir: halka + (Atama katmani aciksa) rota cizilir
+    public void seciliMahalleAyarla(Mahalle mahalle, DepremSonucu.MahalleAtamaSonucu atama) {
+        seciliMahalle = mahalle;
+        seciliAtama = atama;
+        repaint();
+    }
+
+    // Buyukluk seciciden gelir: haritada yalnizca o buyuklukteki olasi merkez
+    // usleri gosterilir (PDF)
     public void seciliBuyuklukAyarla(int indeks) {
         seciliBuyuklukIndeksi = indeks;
         repaint();
@@ -160,11 +193,21 @@ public class HaritaPaneli extends JPanel {
     // Katman ac/kapa: yalnizca gorunum degisir, yeniden hesaplama yapilmaz (PDF)
     public void katmanAyarla(String katman, boolean acik) {
         switch (katman) {
-            case "hasar":   hasarAcik = acik;   break;
-            case "atama":   atamaAcik = acik;   break;
-            case "izole":   izoleAcik = acik;   break;
-            case "kritik":  kritikAcik = acik;  break;
-            case "dagitim": dagitimAcik = acik; break;
+            case "hasar":
+                hasarAcik = acik;
+                break;
+            case "atama":
+                atamaAcik = acik;
+                break;
+            case "izole":
+                izoleAcik = acik;
+                break;
+            case "kritik":
+                kritikAcik = acik;
+                break;
+            case "dagitim":
+                dagitimAcik = acik;
+                break;
         }
         repaint();
     }
@@ -184,10 +227,14 @@ public class HaritaPaneli extends JPanel {
         maxBoylam = -Double.MAX_VALUE;
         for (int i = 0; i < dugumler.getBoyut(); i++) {
             Dugum d = dugumler.getir(i);
-            if (d.getEnlem() < minEnlem) minEnlem = d.getEnlem();
-            if (d.getEnlem() > maxEnlem) maxEnlem = d.getEnlem();
-            if (d.getBoylam() < minBoylam) minBoylam = d.getBoylam();
-            if (d.getBoylam() > maxBoylam) maxBoylam = d.getBoylam();
+            if (d.getEnlem() < minEnlem)
+                minEnlem = d.getEnlem();
+            if (d.getEnlem() > maxEnlem)
+                maxEnlem = d.getEnlem();
+            if (d.getBoylam() < minBoylam)
+                minBoylam = d.getBoylam();
+            if (d.getBoylam() > maxBoylam)
+                maxBoylam = d.getBoylam();
         }
         double ortalamaEnlem = (minEnlem + maxEnlem) / 2;
         boylamDuzeltme = Math.cos(Math.toRadians(ortalamaEnlem));
@@ -246,11 +293,18 @@ public class HaritaPaneli extends JPanel {
         // Cizim sirasi onemli: once alttaki cizgiler, sonra ustteki noktalar
         yollariCiz(g2); // acik yollar (her zaman gorunur)
         if (depremSonucu != null) {
-            if (dagitimAcik) dagitimAginiCiz(g2);
-            if (kritikAcik)  kritikYollariCiz(g2);
-            if (hasarAcik)   kapananYollariCiz(g2);
-            if (hasarAcik)   etkiSinirlariniCiz(g2);
-            // ILERIDE: Atama katmani (secili mahallenin rotasi) buraya gelecek
+            if (dagitimAcik)
+                dagitimAginiCiz(g2);
+            if (kritikAcik)
+                kritikYollariCiz(g2);
+            if (hasarAcik)
+                kapananYollariCiz(g2);
+            if (hasarAcik)
+                etkiSinirlariniCiz(g2);
+            if (atamaAcik && seciliAtama != null && seciliAtama.yerlestirildiMi()) {
+                cizgiStiliAyarla(g2, "rota"); // kalin mavi
+                rotaCiz(g2, seciliAtama.rota);
+            }
         }
         olasiMerkezleriCiz(g2);
         if (depremSonucu != null && hasarAcik) {
@@ -260,6 +314,10 @@ public class HaritaPaneli extends JPanel {
         mahalleleriCiz(g2);
         toplanmaAlanlariniCiz(g2);
         depolariCiz(g2);
+        if (atamaAcik && seciliMahalle != null) { // secili mahalle: mavi halka (Atama katmani)
+            Dugum d = seciliMahalle.getDugum();
+            seciliMahalleCiz(g2, ekranX(d.getBoylam()), ekranY(d.getEnlem()));
+        }
 
         baslikCiz(g2);
         g2.dispose();
@@ -278,7 +336,8 @@ public class HaritaPaneli extends JPanel {
     }
 
     // Olasi merkez usleri: secili buyukluktekiler cizilir.
-    // "Tumu" seciliyken ayni noktada her buyukluk icin bir deprem var; noktayi bir kez cizmek icin ilk buyukluk yeterli.
+    // "Tumu" seciliyken ayni noktada her buyukluk icin bir deprem var; noktayi bir
+    // kez cizmek icin ilk buyukluk yeterli.
     private void olasiMerkezleriCiz(Graphics2D g2) {
         double[] buyuklukler = senaryo.getRiskBuyuklukleri();
         if (olasiDepremler == null || buyuklukler == null || buyuklukler.length == 0) {
@@ -345,7 +404,8 @@ public class HaritaPaneli extends JPanel {
         }
     }
 
-    // Dagitim agi: her baglanti, iki nokta arasindaki gercek en kisa yol uzerinden cizilir
+    // Dagitim agi: her baglanti, iki nokta arasindaki gercek en kisa yol uzerinden
+    // cizilir
     private void dagitimAginiCiz(Graphics2D g2) {
         cizgiStiliAyarla(g2, "dagitim");
         DinamikDizi<DepremSonucu.DagitimKenari> kenarlar = depremSonucu.getDagitimAgiKenarlari();
@@ -354,7 +414,7 @@ public class HaritaPaneli extends JPanel {
         }
     }
 
-    // Etki siniri: I = M - log2(1 + d)  =>  d = 2^(M - I) - 1  (km)
+    // Etki siniri: I = M - log2(1 + d) => d = 2^(M - I) - 1 (km)
     private void etkiSinirlariniCiz(Graphics2D g2) {
         OlasiDeprem d = depremSonucu.getDeprem();
         double x = ekranX(d.getBoylam());
@@ -371,7 +431,8 @@ public class HaritaPaneli extends JPanel {
         }
     }
 
-    // Tek bir yolu iki ucu arasinda duz cizgi olarak cizer (stil onceden ayarlanmis olmali)
+    // Tek bir yolu iki ucu arasinda duz cizgi olarak cizer (stil onceden ayarlanmis
+    // olmali)
     private void yolCiz(Graphics2D g2, Yol yol) {
         Dugum d1 = yol.getDugum1();
         Dugum d2 = yol.getDugum2();
@@ -380,7 +441,8 @@ public class HaritaPaneli extends JPanel {
                 ekranX(d2.getBoylam()), ekranY(d2.getEnlem())));
     }
 
-    // Dugum sirasini takip eden kirik cizgi (dagitim agi ve ileride atama rotasi icin)
+    // Dugum sirasini takip eden kirik cizgi (dagitim agi ve ileride atama rotasi
+    // icin)
     private void rotaCiz(Graphics2D g2, DinamikDizi<Dugum> rota) {
         if (rota == null || rota.getBoyut() < 2) {
             return;
@@ -388,8 +450,10 @@ public class HaritaPaneli extends JPanel {
         Path2D cizgi = new Path2D.Double();
         for (int i = 0; i < rota.getBoyut(); i++) {
             Dugum d = rota.getir(i);
-            if (i == 0) cizgi.moveTo(ekranX(d.getBoylam()), ekranY(d.getEnlem()));
-            else cizgi.lineTo(ekranX(d.getBoylam()), ekranY(d.getEnlem()));
+            if (i == 0)
+                cizgi.moveTo(ekranX(d.getBoylam()), ekranY(d.getEnlem()));
+            else
+                cizgi.lineTo(ekranX(d.getBoylam()), ekranY(d.getEnlem()));
         }
         g2.draw(cizgi);
     }
@@ -427,12 +491,29 @@ public class HaritaPaneli extends JPanel {
 
     public static void cizgiStiliAyarla(Graphics2D g2, String tur) {
         switch (tur) {
-            case "acik":    g2.setColor(ACIK_YOL_RENK);    g2.setStroke(INCE_CIZGI);    break;
-            case "kapanan": g2.setColor(KAPANAN_YOL_RENK); g2.setStroke(KESIKLI_CIZGI); break;
-            case "kritik":  g2.setColor(KRITIK_YOL_RENK);  g2.setStroke(KALIN_CIZGI);   break;
-            case "dagitim": g2.setColor(DAGITIM_RENK);     g2.setStroke(KALIN_CIZGI);   break;
-            case "rota":    g2.setColor(ROTA_RENK);        g2.setStroke(KALIN_CIZGI);   break;
-            default:        g2.setColor(Color.BLACK);      g2.setStroke(INCE_CIZGI);
+            case "acik":
+                g2.setColor(ACIK_YOL_RENK);
+                g2.setStroke(INCE_CIZGI);
+                break;
+            case "kapanan":
+                g2.setColor(KAPANAN_YOL_RENK);
+                g2.setStroke(KESIKLI_CIZGI);
+                break;
+            case "kritik":
+                g2.setColor(KRITIK_YOL_RENK);
+                g2.setStroke(KALIN_CIZGI);
+                break;
+            case "dagitim":
+                g2.setColor(DAGITIM_RENK);
+                g2.setStroke(KALIN_CIZGI);
+                break;
+            case "rota":
+                g2.setColor(ROTA_RENK);
+                g2.setStroke(KALIN_CIZGI);
+                break;
+            default:
+                g2.setColor(Color.BLACK);
+                g2.setStroke(INCE_CIZGI);
         }
     }
 
@@ -492,19 +573,23 @@ public class HaritaPaneli extends JPanel {
             double aci = Math.toRadians(-90 + i * 36);
             double px = x + r * Math.cos(aci);
             double py = y + r * Math.sin(aci);
-            if (i == 0) yildiz.moveTo(px, py);
-            else yildiz.lineTo(px, py);
+            if (i == 0)
+                yildiz.moveTo(px, py);
+            else
+                yildiz.lineTo(px, py);
         }
         yildiz.closePath();
         g2.setColor(MERKEZ_RENK);
         g2.fill(yildiz);
     }
 
-    // Etki siniri dairesi. stil: "duz" (I=6.0), "kesikli" (I=5.0), "noktali" (I=4.0)
+    // Etki siniri dairesi. stil: "duz" (I=6.0), "kesikli" (I=5.0), "noktali"
+    // (I=4.0)
     public static void etkiSiniriCiz(Graphics2D g2, double x, double y, double yaricapPiksel, String stil) {
         g2.setColor(ETKI_RENK);
         if (stil.equals("kesikli")) {
-            g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 10f, new float[] { 6f, 4f }, 0f));
+            g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND, 10f,
+                    new float[] { 6f, 4f }, 0f));
         } else if (stil.equals("noktali")) {
             g2.setStroke(NOKTALI_CIZGI);
         } else {
@@ -515,6 +600,81 @@ public class HaritaPaneli extends JPanel {
 
     // ================= Fare: yakinlastirma + kaydirma =================
 
+    // ---- Tiklama yardimcilari: ekranda en yakin oge (piksel cinsinden) ----
+
+    private static final double TIKLAMA_YARICAPI = 8; // nokta ogeler icin piksel
+    private static final double YOL_TIKLAMA_MESAFESI = 5; // cizgiler icin piksel
+
+    private Mahalle yakindakiMahalle(int fareX, int fareY) {
+        Mahalle enYakin = null;
+        double enKucuk = TIKLAMA_YARICAPI;
+        DinamikDizi<Mahalle> mahalleler = senaryo.getMahalleler();
+        for (int i = 0; i < mahalleler.getBoyut(); i++) {
+            Dugum d = mahalleler.getir(i).getDugum();
+            double mesafe = Math.hypot(ekranX(d.getBoylam()) - fareX, ekranY(d.getEnlem()) - fareY);
+            if (mesafe <= enKucuk) {
+                enKucuk = mesafe;
+                enYakin = mahalleler.getir(i);
+            }
+        }
+        return enYakin;
+    }
+
+    // Tiklanan + isaretinin depremi: secili buyuklukteki, "Tumu" seciliyse en buyuk buyuklukteki (PDF)
+    private int yakindakiMerkez(int fareX, int fareY) {
+        double[] buyuklukler = senaryo.getRiskBuyuklukleri();
+        if (olasiDepremler == null || buyuklukler == null || buyuklukler.length == 0) {
+            return -1;
+        }
+        OlasiDeprem enYakin = null;
+        double enKucuk = TIKLAMA_YARICAPI;
+        for (int i = 0; i < olasiDepremler.getBoyut(); i++) {
+            OlasiDeprem d = olasiDepremler.getir(i);
+            double mesafe = Math.hypot(ekranX(d.getBoylam()) - fareX, ekranY(d.getEnlem()) - fareY);
+            if (mesafe <= enKucuk) {
+                enKucuk = mesafe;
+                enYakin = d;
+            }
+        }
+        if (enYakin == null) {
+            return -1;
+        }
+        // ayni izgara noktasindaki depremlerden dogru buyuklugu sec
+        OlasiDeprem secilen = null;
+        for (int i = 0; i < olasiDepremler.getBoyut(); i++) {
+            OlasiDeprem d = olasiDepremler.getir(i);
+            if (d.getSatirIndeks() != enYakin.getSatirIndeks() || d.getSutunIndeks() != enYakin.getSutunIndeks()) {
+                continue;
+            }
+            if (seciliBuyuklukIndeksi != -1) {
+                if (d.getBuyukluk() == buyuklukler[seciliBuyuklukIndeksi]) {
+                    secilen = d;
+                }
+            } else if (secilen == null || d.getBuyukluk() > secilen.getBuyukluk()) {
+                secilen = d;
+            }
+        }
+        return (secilen == null) ? -1 : secilen.getDepremNo();
+    }
+
+    private Yol yakindakiYol(int fareX, int fareY) {
+        Yol enYakin = null;
+        double enKucuk = YOL_TIKLAMA_MESAFESI;
+        DinamikDizi<Yol> yollar = senaryo.getGraf().getYollar();
+        for (int i = 0; i < yollar.getBoyut(); i++) {
+            Yol yol = yollar.getir(i);
+            Dugum d1 = yol.getDugum1();
+            Dugum d2 = yol.getDugum2();
+            double mesafe = Line2D.ptSegDist(ekranX(d1.getBoylam()), ekranY(d1.getEnlem()),
+                    ekranX(d2.getBoylam()), ekranY(d2.getEnlem()), fareX, fareY); // noktanin dogru parcasina uzakligi
+            if (mesafe <= enKucuk) {
+                enKucuk = mesafe;
+                enYakin = yol;
+            }
+        }
+        return enYakin;
+    }
+
     private class FareDinleyici extends MouseAdapter {
         @Override
         public void mousePressed(MouseEvent e) {
@@ -524,8 +684,9 @@ public class HaritaPaneli extends JPanel {
 
         @Override
         public void mouseDragged(MouseEvent e) {
-            if (senaryo == null) return;
-            kaydirmaX += e.getX() - sonFareX;  // fare ne kadar kaydiysa harita da o kadar kaysin
+            if (senaryo == null)
+                return;
+            kaydirmaX += e.getX() - sonFareX; // fare ne kadar kaydiysa harita da o kadar kaysin
             kaydirmaY += e.getY() - sonFareY;
             sonFareX = e.getX();
             sonFareY = e.getY();
@@ -534,13 +695,17 @@ public class HaritaPaneli extends JPanel {
 
         @Override
         public void mouseWheelMoved(MouseWheelEvent e) {
-            if (senaryo == null) return;
+            if (senaryo == null)
+                return;
             double donus = e.getPreciseWheelRotation(); // touchpad'de kucuk degerler de gelir
-            if (donus == 0) return;
-            double carpan = Math.pow(1.15, -donus);      // yukari tekerlek = yakinlas
+            if (donus == 0)
+                return;
+            double carpan = Math.pow(1.15, -donus); // yukari tekerlek = yakinlas
             double yeniOlcek = olcek * carpan;
-            if (yeniOlcek < sigdirmaOlcegi * 0.5 || yeniOlcek > sigdirmaOlcegi * 60) return; // sinir
-            // fare imlecinin altindaki nokta yerinde kalsin diye kaydirmayi da ayni oranda olcekliyoruz
+            if (yeniOlcek < sigdirmaOlcegi * 0.5 || yeniOlcek > sigdirmaOlcegi * 60)
+                return; // sinir
+            // fare imlecinin altindaki nokta yerinde kalsin diye kaydirmayi da ayni oranda
+            // olcekliyoruz
             kaydirmaX = e.getX() - (e.getX() - kaydirmaX) * carpan;
             kaydirmaY = e.getY() - (e.getY() - kaydirmaY) * carpan;
             olcek = yeniOlcek;
@@ -552,6 +717,25 @@ public class HaritaPaneli extends JPanel {
             if (e.getClickCount() == 2) { // cift tik: haritayi bastaki haline getir
                 sigdirmaGerekli = true;
                 repaint();
+                return;
+            }
+            if (senaryo == null || tiklamaDinleyici == null) {
+                return;
+            }
+            // oncelik: mahalle > olasi merkez ussu > yol (ust uste binerse ustte cizilen kazanir)
+            Mahalle mahalle = yakindakiMahalle(e.getX(), e.getY());
+            if (mahalle != null) {
+                tiklamaDinleyici.mahalleTiklandi(mahalle);
+                return;
+            }
+            int depremNo = yakindakiMerkez(e.getX(), e.getY());
+            if (depremNo != -1) {
+                tiklamaDinleyici.merkezTiklandi(depremNo);
+                return;
+            }
+            Yol yol = yakindakiYol(e.getX(), e.getY());
+            if (yol != null) {
+                tiklamaDinleyici.yolTiklandi(yol);
             }
         }
     }

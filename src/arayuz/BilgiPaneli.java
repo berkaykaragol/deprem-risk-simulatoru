@@ -61,8 +61,29 @@ public class BilgiPaneli extends JPanel {
     }
 
     public void degerAyarla(int satir, String deger) {
-        degerEtiketleri[satir].setText(deger);
+        degerEtiketleri[satir].setText(gosterilecekMetin(deger));
         degerEtiketleri[satir].setToolTipText(deger); // uzun deger kesilirse fareyle tam hali gorunur
+    }
+
+    // Uzun deger paneli tasirmasin:
+    //  - virgullu liste ise (guclendirilecek yollar) her satira 2 oge gelecek sekilde alt alta yazilir
+    //  - degilse kisaltilir; tamami fareyle uzerine gelince (ipucu) gorunur
+    private String gosterilecekMetin(String deger) {
+        if (deger.length() <= 16) {
+            return deger;
+        }
+        if (deger.contains(",")) {
+            String[] ogeler = deger.split(",");
+            StringBuilder html = new StringBuilder("<html><div style='text-align:right'>");
+            for (int i = 0; i < ogeler.length; i++) {
+                html.append(ogeler[i]);
+                if (i < ogeler.length - 1) {
+                    html.append((i % 2 == 1) ? ",<br>" : ", "); // her 2 ogede bir alt satir
+                }
+            }
+            return html.append("</div></html>").toString();
+        }
+        return deger.substring(0, 15) + "…";
     }
 
     public void temizle() {

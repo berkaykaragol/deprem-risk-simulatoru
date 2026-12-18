@@ -1,5 +1,2 @@
-deprem_no=1
-kapanan_yol_sayisi=2
-yol_id;etki_siddeti
-Y01276;4.35
-Y01300;4.63
+Y01276;4.35;3.8
+Y01300;4.63;4.0

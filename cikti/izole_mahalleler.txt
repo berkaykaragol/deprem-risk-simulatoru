@@ -1,3 +1,1 @@
-deprem_no=1
-izole_mahalle_sayisi=0
-mahalle_id;mahalle_adi;nufus
+-

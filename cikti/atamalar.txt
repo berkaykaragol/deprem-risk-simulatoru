@@ -1,7 +1,1 @@
-deprem_no=1
-toplam_tahliye=1875
-yerlestirilen=1875
-yerlestirilemeyen=0
-toplam_mesafe=2850
-mahalle_id;tahliye_nufusu;alan_id;mesafe;rota
 M056;1875;TA020;2850;D00749,D00727,D00738,D00743,D00759,D00757
