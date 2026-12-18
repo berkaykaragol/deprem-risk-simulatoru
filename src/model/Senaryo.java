@@ -42,17 +42,17 @@ public class Senaryo {
 
     public void mahalleEkle(Mahalle m) {
         mahalleler.ekle(m);
-        mahalleTablosu.ekle(m.getId(), m); // <-- EKLE
+        mahalleTablosu.ekle(m.getId(), m); // kimlikle hizli erisim (Ister 1)
     }
 
     public void toplanmaAlaniEkle(ToplanmaAlani t) {
         toplanmaAlanlari.ekle(t);
-        alanTablosu.ekle(t.getId(), t); // <-- EKLE
+        alanTablosu.ekle(t.getId(), t); // kimlikle hizli erisim (Ister 1)
     }
 
     public void depoEkle(Depo d) {
         depolar.ekle(d);
-        depoTablosu.ekle(d.getId(), d); // <-- EKLE
+        depoTablosu.ekle(d.getId(), d); // kimlikle hizli erisim (Ister 1)
     }
 
     public String getSenaryoAdi() {

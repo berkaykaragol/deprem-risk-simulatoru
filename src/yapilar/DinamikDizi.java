@@ -26,7 +26,7 @@ public class DinamikDizi<T> {
   }
 
   // indeksteki elemanı getirme fonksiyonu
-  @SuppressWarnings("unchecked") // bu muhabbet cok gerekli degil derleyici uyari veriyodu onu kapatmak icin
+  @SuppressWarnings("unchecked") // Object[] -> T donusumunde derleyicinin verdigi uyariyi kapatir
   public T getir(int indeks) {
     if (indeks < 0 || indeks >= boyut) {
       throw new IndexOutOfBoundsException("Gecersiz indeks: " + indeks);// olmayan indexten eleman isterse exception
@@ -53,7 +53,7 @@ public class DinamikDizi<T> {
     for (int i = indeks; i < boyut - 1; i++) { // indeksten sonrakileri bir onceki indekse kaydiriyo
       elemanlar[i] = elemanlar[i + 1];
     }
-    elemanlar[--boyut] = null; // hepsini itince de sondaki gobeli siliyo
+    elemanlar[--boyut] = null; // kaydirmadan sonra sonda kalan fazla kopyayi temizler
     return silinen;
   }
 
@@ -63,8 +63,7 @@ public class DinamikDizi<T> {
     for (int i = 0; i < boyut; i++) { // elemanlari diziyo yeni dizi diye daha yuksek kapasiteli temporary bi diziye
       yeniDizi[i] = elemanlar[i];
     }
-    elemanlar = yeniDizi;// burda da elemanlar dizisini bu buyuk temporary diziye esitliyo elemanlarin
-                         // eski kucuk hali falan bellekten gidiyo kapasite artmis oluyo
+    elemanlar = yeniDizi;// artik buyuk dizi kullanilir, eski kucuk dizi bellekten temizlenir
   }
 
   public int getBoyut() {

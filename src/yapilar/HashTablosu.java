@@ -128,8 +128,7 @@ public class HashTablosu<T> {
         return getir(anahtar) != null;// getir fonksiyonu null cevirmiyosa boolean 1 olur
     }
 
-    // tablodaki tum elemanlari tek DinamikDizi icine toplar donguyle gezmek icin
-    // falan kullaniriz
+    // tablodaki tum elemanlari tek DinamikDizi icine toplar (donguyle gezmek icin)
     public DinamikDizi<T> tumDegerleriGetir() {
         DinamikDizi<T> liste = new DinamikDizi<>(boyut > 0 ? boyut : 16);
         for (int i = 0; i < kapasite; i++) { // butun kovalari tek tek dolasir

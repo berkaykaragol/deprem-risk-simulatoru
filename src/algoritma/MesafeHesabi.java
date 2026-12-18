@@ -4,7 +4,7 @@ import model.Dugum;
 import model.OlasiDeprem;
 import yapilar.DinamikDizi;
 
-//kullandigim formuller hazir veya verilmis formuller zaten aciklamasini yazmiyom o yuzden anlarsin
+// Kural 1-3: kus ucusu mesafe (Haversine), etki siddeti, tahliye yuzdesi ve olasi depremlerin uretimi
 public class MesafeHesabi {
   private static final double DUNYA_YARICAPI_KM = 6371.0;
 

@@ -46,7 +46,7 @@ public class Yol {
   }
 
   public void setKapali(boolean kapali) {
-    //pdfte yol guclendirildiyse kapatilmaz diyodu once onu kontrol ediyo
+    // Kural 12: guclendirilmis yol hicbir depremde kapanmaz, once bu kontrol edilir
     if (this.guclendirildi) {
       this.kapali = false;
     } else {
@@ -61,7 +61,7 @@ public class Yol {
   public void setGuclendirildi(boolean guclendirildi) {
     this.guclendirildi = guclendirildi;
     if (guclendirildi) {
-      this.kapali = false; //yine pdf teki kuraldan oturu yol aciliyo direk
+      this.kapali = false; // guclendirilmis yol her zaman acik kalir
     }
   }
 
